@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오사카 토요코인 비교 — 에키사이카이 병원 기준</title>
+<meta name="description" content="오사카 에키사이카이 병원(문재연 님 입원) 기준으로 주변 토요코인 14곳의 거리·이동시간, 평일/주말 공식 실시간 요금, 구글·じゃらん 평점, 난방·정숙·청결·조식, 개관연도와 신축도를 한 화면에서 비교합니다.">
+<meta name="theme-color" content="#004098">
+<meta property="og:title" content="오사카 토요코인 비교 — 에키사이카이 병원 기준">
+<meta property="og:description" content="병원까지 도보·지하철·차량 실측, 평일(1/5)·주말(1/9) 공식 실시간 요금, 난방·정숙·청결·조식 5개 항목과 개관연도 신축도 비교">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23004098'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3E%E3%83%88%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">문재연 형님 입원 중 · 면회 동선 기준</p>
+    <h1>오사카 토요코인 비교<span class="h1sub"> — 에키사이카이 병원 기준</span></h1>
+    <p class="lede">
+      기준점은 <strong>오사카 에키사이카이 병원</strong>(大阪掖済会病院, 大阪市西区本田2-1-10).
+      병원에서 가까운 <strong>토요코인 14곳</strong>을 거리·요금·컨디션으로 줄 세웠습니다.
+    </p>
+    <div class="hero-chips">
+      <span class="chip chip-solid">🌡️ 춥지 않은 방 우선</span>
+      <span class="chip chip-solid">🤫 조용한 방 우선</span>
+      <span class="chip">평일 <b>2027-01-05(화)</b> · 주말 <b>2027-01-09(토)</b> 1박</span>
+      <span class="chip">1인 1실 · 금연 · 싱글 기준</span>
+      <span class="chip">환율 100엔 = <b id="rateChip">816.74</b>원</span>
+    </div>
+    <p class="hero-note">
+      요금은 <strong>토요코인 공식 사이트(toyoko-inn.com)</strong>에서 2026-12-31 17:38 KST에 직접 조회한 값입니다.
+      세금 포함·조식 무료, 오사카부 숙박세는 별도. 만실은 <strong>만실</strong>로 그대로 두었습니다.
+    </p>
+  </div>
+</header>
+
+<nav class="stickybar" id="stickybar" aria-label="정렬과 필터">
+  <div class="wrap">
+    <div class="sortrow" role="tablist" aria-label="정렬">
+      <button class="sortbtn is-active" data-sort="score" role="tab" aria-selected="true">🔥 맞춤 추천순<small>따뜻+조용</small></button>
+      <button class="sortbtn" data-sort="near" role="tab" aria-selected="false">📍 병원 가까운순</button>
+      <button class="sortbtn" data-sort="wd" role="tab" aria-selected="false">💴 평일 최저가순</button>
+      <button class="sortbtn" data-sort="we" role="tab" aria-selected="false">🗓️ 주말 최저가순</button>
+      <button class="sortbtn" data-sort="grate" role="tab" aria-selected="false">⭐ 구글 평점순</button>
+      <button class="sortbtn" data-sort="new" role="tab" aria-selected="false">🆕 신축순</button>
+    </div>
+    <div class="filterrow" role="group" aria-label="필터">
+      <button class="filterchip is-active" data-filter="all">전체 <b>14</b></button>
+      <button class="filterchip" data-filter="near20">병원 20분 이내</button>
+      <button class="filterchip" data-filter="newbuild">신축·리모델링</button>
+      <button class="filterchip" data-filter="quiet40">조용함 4.0+</button>
+      <button class="filterchip" data-filter="warm40">따뜻함 4.0+</button>
+      <button class="filterchip" data-filter="avail">예약 가능</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="section" id="top3Section">
+    <h2 class="sec-title"><span class="sec-ico">🏆</span> 먼저 이 셋 — 춥지 않고 조용한 순</h2>
+    <p class="sec-sub">난방·정숙에 각 30%씩 가중한 <strong>맞춤 총점</strong> 상위 3곳입니다. 구글 평점과는 다른, 명재 님 취향 지표입니다.</p>
+    <div class="top3" id="top3"></div>
+  </section>
+
+  <section class="section" id="tableSection">
+    <h2 class="sec-title"><span class="sec-ico">📊</span> 한눈에 보는 비교표</h2>
+    <p class="sec-sub">표를 옆으로 넘겨 보세요. 지점 이름을 누르면 아래 상세 카드로 이동합니다. <span class="muted">가로 스크롤 지원</span></p>
+    <div class="tablewrap">
+      <table class="cmp" id="cmpTable">
+        <thead>
+          <tr>
+            <th class="c-name">지점</th>
+            <th>거리<small>도보</small></th>
+            <th>평일<small>1/5 화</small></th>
+            <th>주말<small>1/9 토</small></th>
+            <th>구글<small>실측</small></th>
+            <th>청결</th>
+            <th>🌡️난방</th>
+            <th>🤫정숙</th>
+            <th>서비스<small>·조식</small></th>
+            <th>개관</th>
+            <th>신축도</th>
+            <th class="c-score">맞춤<small>총점</small></th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="legend">
+      <span class="lg"><i class="dot dot-g"></i>구글 평점 = 실제 이용자 평균</span>
+      <span class="lg"><i class="dot dot-j"></i>청결·서비스·조식 = じゃらん 실투숙 리뷰 평균</span>
+      <span class="lg"><i class="dot dot-e"></i>🌡️난방·🤫정숙 = 후기·입지·설비 근거 추정 (<b>공식 수치 아님</b>)</span>
+      <span class="lg"><i class="dot dot-s"></i>신축도 ★ = 개관연도 구간 점수</span>
+    </p>
+  </section>
+
+  <section class="section" id="cardsSection">
+    <h2 class="sec-title"><span class="sec-ico">🏨</span> 지점별 상세 카드</h2>
+    <p class="sec-sub">가격·평점·개관연도·후기 근거를 한 장에 담았습니다. 정렬·필터를 바꾸면 카드 순서도 함께 바뀝니다.</p>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="emptyState" hidden>조건에 맞는 지점이 없습니다. 필터를 풀어 보세요.</p>
+  </section>
+
+  <section class="section" id="guideSection">
+    <h2 class="sec-title"><span class="sec-ico">🧭</span> 고르는 요령 · 겨울 대비 팁</h2>
+
+    <div class="guide-grid">
+      <article class="guide">
+        <h3>🌡️ 토요코인 겨울 난방 체크 3가지</h3>
+        <ol>
+          <li><strong>개관연도 먼저</strong> — 2023년 준공(돔 마에·벤텐초·난바)은 창호·단열이 최신이라 같은 체인에서도 체감 온도가 다릅니다.</li>
+          <li><strong>가습기 유무</strong> — 공식 아메니티에 가습기가 있는 지점(돔 마에·벤텐초·난바·센바 히가시·타니욘·분라쿠게키조 마에·난바 닛폰바시·신사이바시 니시·JR 노다·텐마바시)은 난방 켠 채 건조함을 줄일 수 있습니다.</li>
+          <li><strong>각부(角部屋) 피하기</strong> — 텐마바시 오테 마에 후기에서 “각부가 유난히 춥다”는 지적과 호텔의 “각부는 외기 영향” 답변이 있었습니다.</li>
+        </ol>
+      </article>
+
+      <article class="guide">
+        <h3>🤫 조용한 방 요청 문구 <span class="copyhint">복사해서 프런트에 보여 주세요</span></h3>
+        <div class="copybox">
+          <p class="jp">静かな部屋でお願いします。高層階で、線路と道路から離れた部屋が希望です。</p>
+          <p class="ko">조용한 방으로 부탁합니다. 고층이고, 선로와 도로에서 떨어진 방을 원합니다.</p>
+          <button class="copybtn" data-copy="静かな部屋でお願いします。高層階で、線路と道路から離れた部屋が希望です。">복사</button>
+        </div>
+        <div class="copybox">
+          <p class="jp">暖房の効きが悪い場合は、追加の毛布か電気毛布をお借りできますか。</p>
+          <p class="ko">난방이 잘 안 되면 여분 담요나 전기 담요를 빌릴 수 있을까요?</p>
+          <button class="copybtn" data-copy="暖房の効きが悪い場合は、追加の毛布か電気毛布をお借りできますか。">복사</button>
+        </div>
+        <div class="copybox">
+          <p class="jp">加湿器をお借りできますか。</p>
+          <p class="ko">가습기를 빌릴 수 있을까요?</p>
+          <button class="copybtn" data-copy="加湿器をお借りできますか。">복사</button>
+        </div>
+      </article>
+
+      <article class="guide">
+        <h3>🚕 병원 면회 동선 팁</h3>
+        <ul>
+          <li><strong>가장 가까운 역은 九条(구조)역</strong> — 병원까지 도보 약 0.6km·9분. 지하철 中央線이 지나갑니다.</li>
+          <li><strong>차량은 6~8분</strong> — 돔 마에(6분)·벤텐초(7분)·신사이바시 니시(8분)가 반경 2km 안쪽. 택시 기본요금권입니다.</li>
+          <li><strong>도보 20분 이내는 사실상 돔 마에 하나</strong> — 병원이 西区本田(오사카 도심 서남단)라 번화가 호텔은 도보 40분 이상입니다.</li>
+          <li>병원은 <strong>연말연시 휴진(12/29~1/3)</strong>이고 토·일 휴진, 평일 접수 8:30~11:30입니다. 면회 전날 투숙이면 아침 이동이 편한 九条 방향을 고르세요.</li>
+        </ul>
+      </article>
+
+      <article class="guide guide-warn">
+        <h3>⚠️ 지금 예약 전에 꼭 확인할 것</h3>
+        <ul>
+          <li><strong>혼마치1</strong> — 2026-11-09~2027-03-15 대규모 보수 공사. 호텔이 “비계로 방이 어두워진다”고 직접 공지하고 이어플러그를 대여합니다. 1월 일정이면 피하는 편이 좋습니다.</li>
+          <li><strong>신사이바시 니시</strong> — 2027-03-09~11월下旬 대규모 개수 휴관 예정. 1월 투숙은 정상입니다.</li>
+          <li><strong>JR 노다 에키마에</strong> — 2027-01-20 13:00~14:00 전관 정전 점검.</li>
+          <li><strong>주말(1/9) 만실 6곳</strong> — JR 노다·혼마치2·혼마치1·난바 니시·텐마바시·난바 닛폰바시. 주말 일정이면 남은 곳(돔 마에·벤텐초·신사이바시 니시·난바·요도야바시·분라쿠게키조 마에·센바 히가시·타니욘)에서 고르세요.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="aboutSection">
+    <h2 class="sec-title"><span class="sec-ico">📋</span> 점수는 이렇게 계산했습니다</h2>
+    <div class="method">
+      <div class="m-item"><b>구글 평점</b><span>Google Maps 실측 별점·리뷰 수</span></div>
+      <div class="m-item"><b>청결</b><span>じゃらん 清潔感 평균(실투숙 리뷰)</span></div>
+      <div class="m-item"><b>서비스·조식</b><span>じゃらん 接客・サービス와 料理(朝食) 평균</span></div>
+      <div class="m-item"><b>🌡️ 난방</b><span>개관·리뉴얼 연도, 가습기·공조 설비, 실제 후기 인용</span></div>
+      <div class="m-item"><b>🤫 정숙</b><span>선로·고가·대로 인접도, 후기의 소음 언급</span></div>
+      <div class="m-item"><b>신축도 ★</b><span>개관연도 구간: 2020+ ★5 / 2015–2019 ★4 / 2006–2014 ★3 / 2002–2005 ★2 / 2001↓ ★1</span></div>
+    </div>
+    <p class="method-note">
+      <strong>맞춤 총점</strong> = 난방 30% + 정숙 30% + 청결 15% + 서비스·조식 10% + 신축도 10% + 병원 근접 5%.
+      난방·정숙은 실제 후기와 설비·입지 근거로 매긴 <strong>추정 지표</strong>이며 공식 별점이 아닙니다. 구글 평점은 별도로 그대로 표기했습니다.
+    </p>
+    <p class="method-note">
+      <strong>개관연도 출처</strong> — 동횡인덴켄(東横イン電建) 개업일 목록의 개관일을 기준으로 했습니다.
+      토요코인 공식 호텔 페이지의 개관일 표기는 2000년대 초 지점에서 사이트 이관일(2007-09-27~30)로 채워진 경우가 있어, 실제 개관일과 다른 지점이 있습니다.
+      리뉴얼 연도는 공식 발표·언론·실투숙 후기로 확인된 것만 적었고, 확인되지 않으면 비워 두었습니다.
+    </p>
+  </section>
+
+  <footer class="foot">
+    <p><strong>오사카 토요코인 비교 — 에키사이카이 병원 기준</strong></p>
+    <p>요금·평점 조회: 2026-12-31 17:38 KST · 환율 100엔 = 816.74원</p>
+    <p class="muted">요금은 변동됩니다. 예약 직전에 각 카드의 ‘공식 예약 페이지’에서 잔여·가격을 다시 확인하세요. 사진은 토요코인 공식 사이트 제공 이미지입니다.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
