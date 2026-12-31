@@ -190,10 +190,10 @@
           '<div class="newsblock">' +
             '<div><span class="nb-l">개관</span><span class="nb-y">' + ymd(h.open) + '</span></div>' +
             (h.renewal ? '<div><span class="nb-l">리뉴얼</span><span class="nb-y" style="font-size:12px">' + esc(h.renewal) + '</span></div>' : '') +
-            '<div class="nb-stars">' + stars(h.star) + '<small>신축도 ' + h.star + '/5' + (h.star === 5 ? ' · 최신' : (h.star === 1 ? ' · 최고(最古)' : '')) + '</small></div>' +
+            '<div class="nb-stars">' + stars(h.star) + '<small>신축도 ' + h.star + '/5' + (h.isNewest ? ' · 최신' : (h.isOldest ? ' · 최고(最古)' : '')) + '</small></div>' +
           '</div>' +
 
-          rrow('clean', '청결', 'じゃらん 실투숙', h.clean, '清潔感 평균 · じゃらん クチコミ ' + (h.jalanCnt || '?') + '건') +
+          rrow('clean', '청결', 'じゃらん 실투숙', h.clean, '清潔感 평균 · じゃらん クチコミ ' + (h.jalanCnt ? Number(h.jalanCnt).toLocaleString('en-US') : '?') + '건') +
           rrow('heat', '🌡️ 난방·보온 (춥지 않음)', '추정', h.heat, esc(h.heatEv)) +
           rrow('quiet', '🤫 정숙성 (조용함)', '추정', h.quiet, esc(h.quietEv)) +
           rrow('serv', '서비스·조식', 'じゃらん 실투숙', (h.service + h.breakfast) / 2, '접객·서비스 ' + h.service.toFixed(1) + ' / 조식 ' + h.breakfast.toFixed(1)) +
