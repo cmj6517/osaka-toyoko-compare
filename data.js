@@ -95,7 +95,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00356&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00356&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": true,
+   "isOldest": false
   },
   {
    "id": "弁天町",
@@ -174,7 +176,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00349&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00349&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "心斎橋西",
@@ -253,7 +257,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00023&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00023&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": true
   },
   {
    "id": "JR野田駅前",
@@ -321,7 +327,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00200&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00200&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "本町2",
@@ -389,7 +397,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00266&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00266&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "本町1",
@@ -457,7 +467,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00047&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00047&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "淀屋橋駅南",
@@ -473,7 +485,7 @@ window.TOYOKO_DATA = {
    "starBucket": "2006~2014년",
    "grate": 3.9,
    "gcnt": 1093,
-   "jalanCnt": null,
+   "jalanCnt": "1059",
    "clean": 4.3,
    "service": 4.2,
    "breakfast": 3.9,
@@ -536,7 +548,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00131&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00131&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "なんば",
@@ -615,7 +629,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00351&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00351&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "なんば西",
@@ -683,7 +699,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00054&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00054&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "船場東",
@@ -762,7 +780,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00039&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00039&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "天満橋大手前",
@@ -830,7 +850,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00033&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00033&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "日本橋文楽劇場前",
@@ -909,7 +931,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00287&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00287&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "谷四交差点",
@@ -988,7 +1012,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00150&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00150&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   },
   {
    "id": "なんば日本橋",
@@ -1056,7 +1082,9 @@ window.TOYOKO_DATA = {
    "priceUrl": {
     "wd": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00254&people=1&room=1&smoking=noSmoking&start=2027-01-05&end=2027-01-06",
     "we": "https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00254&people=1&room=1&smoking=noSmoking&start=2027-01-09&end=2027-01-10"
-   }
+   },
+   "isNewest": false,
+   "isOldest": false
   }
  ]
 };

@@ -152,8 +152,10 @@
     box.innerHTML = rows.map(function (h) {
       var rank = all.findIndex(function (x) { return x.id === h.id; }) + 1;
       var tags = [];
-      if (h.walk <= 20 || h.transitDoor <= 20) tags.push('<span class="tag t-near">📍 병원 20분 이내</span>');
+      if (h.walk <= 20) tags.push('<span class="tag t-near">📍 병원 도보 ' + h.walk + '분</span>');
+      else if (h.transitDoor <= 20) tags.push('<span class="tag t-near">📍 병원 20분 이내(지하철 포함)</span>');
       if (h.star >= 4) tags.push('<span class="tag t-new">🆕 ' + yearOf(h.open) + '년 ' + (h.star === 5 ? '신축' : '준신축') + '</span>');
+      else if (h.star <= 2) tags.push('<span class="tag">🏚 ' + yearOf(h.open) + '년 개관</span>');
       if (h.renewal) tags.push('<span class="tag t-new">🔧 ' + esc(h.renewal.split(' ')[0]) + ' 리뉴얼</span>');
       if (h.heat >= 4.0) tags.push('<span class="tag t-warm">🌡️ 따뜻함 ' + h.heat.toFixed(1) + '</span>');
       if (h.quiet >= 4.0) tags.push('<span class="tag t-quiet">🤫 조용함 ' + h.quiet.toFixed(1) + '</span>');
@@ -164,7 +166,7 @@
         '<div class="card-top">' +
           '<div class="card-img">' +
             (h.img ? '<img src="' + esc(h.img) + '" alt="' + esc(h.name) + ' 외관" loading="lazy" width="600" height="900">' : '') +
-            '<span class="card-rank">도보 ' + h.walk + '분 · ' + rank + '위</span>' +
+            '<span class="card-rank">도보 ' + h.walk + '분 · 근접 ' + rank + '위</span>' +
           '</div>' +
           '<div class="card-head">' +
             '<h3 class="card-name">' + esc(h.name) + '</h3>' +
@@ -195,7 +197,7 @@
           rrow('heat', '🌡️ 난방·보온 (춥지 않음)', '추정', h.heat, esc(h.heatEv)) +
           rrow('quiet', '🤫 정숙성 (조용함)', '추정', h.quiet, esc(h.quietEv)) +
           rrow('serv', '서비스·조식', 'じゃらん 실투숙', (h.service + h.breakfast) / 2, '접객·서비스 ' + h.service.toFixed(1) + ' / 조식 ' + h.breakfast.toFixed(1)) +
-          rrow('newb', '🆕 신축도 (개관연도)', '추정', h.star, esc(h.starBucket) + ' 개관 · ' + (h.star === 5 ? '수록 지점 중 최신' : h.star === 1 ? '수록 지점 중 최고' : '중간 구간')) +
+          rrow('newb', '🆕 신축도 (개관연도)', '추정', h.star, esc(h.starBucket) + ' 개관 · ' + (h.isNewest ? '수록 지점 중 최신' : (h.isOldest ? '수록 지점 중 가장 오래됨' : '같은 구간 공동'))) +
 
           '<div class="tipbox"><b>객실 팁</b> — ' + esc(h.heatTip) + ' · ' + esc(h.quietTip) + '</div>' +
           (h.tip ? '<div class="tipbox"><b>한 줄 판단</b> — ' + esc(h.tip) + '</div>' : '') +
