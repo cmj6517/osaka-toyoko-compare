@@ -114,6 +114,20 @@ main{padding-bottom:8px}
 .sec-sub{margin:0 0 14px; font-size:12.5px; color:var(--ink-3); line-height:1.6}
 .muted{color:var(--ink-3)}
 
+/* ---------- 개관 연도 배지 ---------- */
+.yr-badge{
+  display:inline-flex; align-items:center; gap:3px; vertical-align:middle;
+  position:relative; top:-1px; margin-left:1px; padding:1px 7px;
+  background:var(--navy-l); border:1px solid #cdddf4; border-radius:999px;
+  color:var(--navy-d); font-size:10.5px; font-weight:800; line-height:1.5;
+  letter-spacing:-.01em; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.yr-badge .yr-dot{font-style:normal; font-weight:700; color:var(--ink-3)}
+.yr-badge .yr-renew{color:#9c6200}
+.t3-name .yr-badge{font-size:10.5px}
+.card-name .yr-badge{font-size:11px}
+.nm-btn .yr-badge{font-size:9.5px; padding:0 5px; top:-1px; gap:2px}
+
 /* ---------- top3 ---------- */
 .top3{display:grid; gap:10px; grid-template-columns:1fr}
 .top3-cards{display:grid; gap:10px; grid-template-columns:1fr}

@@ -22,6 +22,19 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function yearOf(d) { return d.slice(0, 4); }
   function ymd(d) { var a = d.split('-'); return a[0] + '.' + a[1] + '.' + a[2]; }
+  /* 개관 연도 배지 — 리뉴얼이 확인된 지점은 "2006년 · '24 리뉴얼"처럼 함께 표기 */
+  function openBadge(h) {
+    var renewTxt = '';
+    if (h.renewal) {
+      var m = String(h.renewal).match(/(?:19|20)\d{2}/);
+      renewTxt = m ? "'" + m[0].slice(2) + ' 리뉴얼' : '리뉴얼';
+    }
+    var tip = '개관 ' + ymd(h.open) + (h.renewal ? ' · ' + h.renewal : '');
+    return '<span class="yr-badge" title="' + esc(tip) + '">' +
+      '<span class="yr-open">' + yearOf(h.open) + '년</span>' +
+      (renewTxt ? '<i class="yr-dot">·</i><span class="yr-renew">' + esc(renewTxt) + '</span>' : '') +
+      '</span>';
+  }
 
   /* ---------- 정렬 ---------- */
   function sortKey(a, b) {
@@ -72,7 +85,7 @@
         '<article class="t3 rank' + (i + 1) + '">' +
           '<div class="t3-head">' +
             '<span class="t3-medal">' + (i + 1) + '</span>' +
-            '<div><div class="t3-name">' + esc(h.name) + '<span class="t3-ja">' + esc(h.nameJa) + '</span></div></div>' +
+            '<div><div class="t3-name">' + esc(h.name) + ' ' + openBadge(h) + '<span class="t3-ja">' + esc(h.nameJa) + '</span></div></div>' +
           '</div>' +
           '<p class="t3-why">' + (reasons[h.id] || esc(h.tip)) + '</p>' +
           '<div class="t3-stats">' +
@@ -100,7 +113,7 @@
         ? '<span class="y">만실</span>'
         : '<span class="y">¥' + num(h.we.gen) + '</span><span class="k">' + won(krw(h.we.gen)) + '</span>';
       return '<tr class="' + (i === 0 && state.sort === 'score' ? 'top1' : '') + '">' +
-        '<td class="c-name"><button class="nm-btn" data-goto="' + esc(h.id) + '">' + esc(h.name.replace('토요코인 오사카 ', '').replace('토요코인 ', '')) +
+        '<td class="c-name"><button class="nm-btn" data-goto="' + esc(h.id) + '">' + esc(h.name.replace('토요코인 오사카 ', '').replace('토요코인 ', '')) + ' ' + openBadge(h) +
           '<span class="nm-sub">' + esc(h.nameJa) + '</span></button></td>' +
         '<td class="price-cell"><span class="y">' + h.walk + '분</span><span class="k">' + h.walkKm.toFixed(1) + 'km</span></td>' +
         '<td class="price-cell ' + (h.wd.soldout ? 'sold' : '') + '">' + wd + '</td>' +
@@ -169,7 +182,7 @@
             '<span class="card-rank">도보 ' + h.walk + '분 · 근접 ' + rank + '위</span>' +
           '</div>' +
           '<div class="card-head">' +
-            '<h3 class="card-name">' + esc(h.name) + '</h3>' +
+            '<h3 class="card-name">' + esc(h.name) + ' ' + openBadge(h) + '</h3>' +
             '<p class="card-ja">' + esc(h.nameJa) + ' · ' + esc(h.addr) + '</p>' +
             '<div class="card-tags">' + tags.join('') + '</div>' +
           '</div>' +
